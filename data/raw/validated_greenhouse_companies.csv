@@ -1,0 +1,32 @@
+company,board_token,industry,status
+Stripe,stripe,FinTech,Verified
+MongoDB,mongodb,Database,Verified
+Datadog,datadog,Observability,Verified
+Elastic,elastic,Search,Verified
+GitLab,gitlab,DevTools,Verified
+Cloudflare,cloudflare,Networking,Verified
+Airbnb,airbnb,Travel,Verified
+Coinbase,coinbase,FinTech,Verified
+Figma,figma,Design,Verified
+Postman,postman,Developer Tools,Verified
+Rubrik,rubrik,Cybersecurity,Verified
+Affirm,affirm,FinTech,Verified
+Checkr,checkr,HR Tech,Candidate
+Gusto,gusto,HR Tech,Candidate
+Samsara,samsara,IoT,Candidate
+Webflow,webflow,Web,Candidate
+Vercel,vercel,Cloud,Candidate
+PlanetScale,planetscale,Database,Candidate
+Tailscale,tailscale,Networking,Candidate
+Modern Health,modernhealth,HealthTech,Candidate
+Apollo.io,apolloio,SalesTech,Candidate
+Astranis,astranis,Space,Candidate
+Celonis,celonis,Process Mining,Candidate
+ClickHouse,clickhouse,Database,Candidate
+Cockroach Labs,cockroachlabs,Database,Candidate
+Exabeam,exabeam,Cybersecurity,Candidate
+Hightouch,hightouch,Data,Candidate
+Lattice,lattice,HR Tech,Candidate
+Motive,motive,Logistics,Candidate
+Scale AI,scaleai,AI,Candidate
+Verkada,verkada,Security,Candidate

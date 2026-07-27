@@ -568,34 +568,30 @@ It answers:
 
 ---
 
+
 # Power BI Dashboard
 
-The final analytics layer is implemented in **Power BI Desktop**.
+The Power BI dashboard transforms the final analytics-ready dataset into interactive hiring intelligence across three analytical pages.
 
-The dashboard contains three analytical pages.
+The dashboard supports filtering by dimensions such as **Company, Department, Country, Work Mode, and Posting Year**.
 
 ---
 
 ## Page 1 — Executive Hiring Overview
 
-Focus:
+This page provides a high-level view of overall hiring activity across companies, departments, locations, and work modes.
 
-- Overall hiring activity
-- Company hiring volume
-- Department demand
-- Monthly hiring trends
-- Remote-work distribution
-- Salary availability
+<p align="center">
+  <img src="notebooks/dashboard1.png" alt="Executive Hiring Overview Dashboard" width="900">
+</p>
 
-### Key Findings
+### Key Insights
 
-- **4,524 job postings**
-- **30 companies**
-- **45 countries**
-- Stripe leads hiring volume with **490 postings**
-- Sales contains approximately **1,198 jobs**
-- Engineering contains approximately **1,122 jobs**
-- Remote roles represent approximately **37.82%**
+- **4,524 job postings** analyzed across **30 companies** and **45 countries**
+- Stripe leads hiring volume with approximately **490 job postings**
+- **Sales** is the largest department with approximately **1,198 jobs**
+- **Engineering** follows with approximately **1,122 jobs**
+- Remote opportunities represent approximately **37.82%** of analyzed postings
 - June shows the highest represented monthly hiring volume
 - Salary information is available for **2,046 jobs (45.23%)**
 
@@ -603,46 +599,43 @@ Focus:
 
 ## Page 2 — Talent Analytics
 
-Focus:
+This page analyzes workforce demand based on **skills, experience, seniority, education, and departmental requirements**.
 
-- Experience requirements
-- Seniority distribution
-- Skill demand
-- Department-specific skills
-- Education requirements
+<p align="center">
+  <img src="notebooks/dashboard2.png" alt="Talent Analytics Dashboard" width="900">
+</p>
 
-### Key Findings
+### Key Insights
 
-- Mid-level positions: approximately **1,550 jobs**
-- Senior-level positions: approximately **1,473 jobs**
-- Average extracted experience requirement: **6.7 years**
+- **Mid-level roles** account for approximately **1,550 jobs**
+- **Senior-level roles** account for approximately **1,473 jobs**
+- Average extracted experience requirement is approximately **6.7 years**
 - Excel, AWS, Python, SQL, Azure, and GCP are among the most frequently detected skills
-- Engineering demonstrates strong cloud and technical-skill demand
+- Engineering demonstrates strong demand for technical and cloud-related skills
+- Education extraction enables comparison of qualification requirements across roles
 
 ---
 
 ## Page 3 — Compensation & Geographic Insights
 
-Focus:
+This page examines **salary patterns, salary bands, departmental compensation, geographic hiring distribution, and country-level differences**.
 
-- Salary distribution
-- Salary bands
-- Department compensation
-- Geographic hiring
-- Country-level salary comparison
+<p align="center">
+  <img src="notebooks/dashboard3.png" alt="Compensation and Geographic Insights Dashboard" width="900">
+</p>
 
-### Key Findings
+### Key Insights
 
-For jobs where compensation information is available:
+For job postings containing extractable salary information:
 
-- Average salary: approximately **$195K**
-- Median salary: approximately **$189K**
-- Displayed salary range: approximately **$11.5K–$520K**
+- Average salary is approximately **$195K**
+- Median salary is approximately **$189K**
+- Displayed salary range is approximately **$11.5K–$520K**
 - Executive Leadership has the highest displayed departmental average
 - The **$150K–$200K** salary band contains the largest number of salary-reporting jobs
-- Geographic analysis highlights differences in both hiring volume and compensation across countries
+- Geographic analysis highlights differences in hiring volume and compensation across countries
 
-> Salary findings apply only to postings containing extractable compensation information and should not be interpreted as representative of the complete dataset.
+> **Note:** Compensation findings are based only on postings containing extractable salary information and should not be interpreted as representative of all 4,524 jobs.
 
 ---
 

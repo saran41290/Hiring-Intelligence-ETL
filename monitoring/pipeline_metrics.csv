@@ -1,0 +1,29 @@
+Metric,Value
+Run Timestamp,2026-07-27 11:13:02
+Pipeline Status,SUCCESS
+Execution Time (sec),292.07
+Total Scripts,5
+Successful Scripts,5
+Failed Scripts,0
+Jobs Processed,4406
+Columns,58
+Companies,26
+Countries,43
+Regions,8
+Departments,18
+Role Categories,25
+Employment Types,7
+Remote Jobs,1787
+Hybrid Jobs,744
+Onsite Jobs,371
+Average Salary (USD),192071.51
+Salary Available,1922
+Missing Salary,2484
+Average Experience,6.73
+Average Skill Count,1.58
+Duplicate Jobs,0
+Top Hiring Company,stripe
+Top Country,USA
+Top Department,Sales
+Top Role Category,Sales & Business Development
+Generated Dataset,processed_jobs.csv

@@ -1,0 +1,321 @@
+{
+  "name": "Hiring Intelligence ETL",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/run-etl",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 900000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -448,
+        -96
+      ],
+      "id": "b05d401a-8f98-4c18-9446-84efdc260849",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "aba213fa-6726-4f8e-977c-97688c706c11",
+              "leftValue": "={{$json.success}}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -208,
+        -96
+      ],
+      "id": "25aaaf9d-7d61-405d-b70c-df87c9f7b6e9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cf4f1af0-690d-4c98-b7c5-6584fbf61835",
+              "name": "Status",
+              "value": "Pipeline Failed",
+              "type": "string"
+            },
+            {
+              "id": "7c271c25-1e69-4d0d-a8e9-f6ea985b3c96",
+              "name": "Runtime",
+              "value": "={{$json.execution_time_seconds}}",
+              "type": "string"
+            },
+            {
+              "id": "92ecc56e-4916-4a63-9309-f3400fd629a1",
+              "name": "Successful Scripts",
+              "value": "={{$json.successful_scripts}}",
+              "type": "string"
+            },
+            {
+              "id": "18891f94-b4e7-430f-bed8-95a86c7dd12c",
+              "name": "=Failed Scripts ",
+              "value": "={{$json.failed_scripts}}",
+              "type": "string"
+            },
+            {
+              "id": "61787224-bd0f-4ddc-bf29-05d3fcea4156",
+              "name": "Message",
+              "value": "ETL execution failed. Please check logs.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f770c683-9527-4edc-9b0e-f388c8ebb4cb",
+      "name": "SET(False)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "57d97557-6408-46a5-b4bd-05cfb094e243",
+              "name": "Status",
+              "value": "={{ $json.success }}",
+              "type": "boolean"
+            },
+            {
+              "id": "6ac8a2d3-3306-4d27-933e-12fbc5e5c891",
+              "name": "Runtime",
+              "value": "={{ $json.execution_time_seconds }}",
+              "type": "number"
+            },
+            {
+              "id": "f75de32f-064b-48f8-9911-4bce1b343309",
+              "name": "Successful Scripts",
+              "value": "={{ $json.successful_scripts }}",
+              "type": "number"
+            },
+            {
+              "id": "890eca04-df7a-4736-a79e-8e54dd1d4854",
+              "name": "Failed Scripts",
+              "value": "={{ $json.failed_scripts }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        -240
+      ],
+      "id": "cb71b011-ecfc-4d0e-aa9b-c7660fe5dd2d",
+      "name": "SET(True)"
+    },
+    {
+      "parameters": {
+        "fromEmail": "saran.taurian@gmail.com",
+        "toEmail": "saran.taurian@gmail.com",
+        "subject": "✅ Hiring Intelligence ETL Pipeline Completed Successfully",
+        "html": "=<h2>Hiring Intelligence ETL Automation Platform</h2>\n\n<p><strong>Status:</strong> {{$json.Status}}</p>\n\n<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\">\n<tr>\n<td><b>Runtime</b></td>\n<td>{{$json.Runtime}} seconds</td>\n</tr>\n\n<tr>\n<td><b>Successful Scripts</b></td>\n<td>{{$json[\"Successful Scripts\"]}}</td>\n</tr>\n\n<tr>\n<td><b>Failed Scripts</b></td>\n<td>{{$json[\"Failed Scripts\"]}}</td>\n</tr>\n\n<tr>\n<td><b>Execution Time</b></td>\n<td>{{ $now }}</td>\n</tr>\n</table>\n\n<br>\n\n<p>\nGenerated Files:\n</p>\n\n<ul>\n<li>processed_jobs.csv</li>\n<li>pipeline_metrics.csv</li>\n<li>execution_history.csv</li>\n</ul>\n\n<br>\n\n<p>\nThis email was automatically generated by the n8n ETL workflow.\n</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        192,
+        -240
+      ],
+      "id": "ece7ca13-558b-4b84-9025-4af36d52ff3e",
+      "name": "Send an Email(Success)",
+      "webhookId": "f0a664c1-5a6f-4c03-b997-928d6a9b5aaa",
+      "credentials": {
+        "smtp": {
+          "id": "R2VpTSejXHhG7ab1",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "saran.taurian@gmail.com",
+        "toEmail": "saran.taurian@gmail.com",
+        "subject": "❌ Hiring Intelligence ETL Pipeline Failed",
+        "html": "=<h2>Hiring Intelligence ETL Pipeline</h2>\n\n<p><b>Status:</b> {{$json.Status}}</p>\n\n<p><b>Runtime:</b> {{$json.Runtime}} seconds</p>\n\n<p><b>Successful Scripts:</b> {{$json[\"Successful Scripts\"]}}</p>\n\n<p><b>Failed Scripts:</b> {{$json[\"Failed Scripts\"]}}</p>\n\n<p><b>Message:</b> {{$json.Message}}</p>\n\n<p>Please review the ETL logs and rerun the pipeline.</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        192,
+        0
+      ],
+      "id": "f12df992-b1ae-48ae-8e08-f9987debe9e3",
+      "name": "Send an Email(Failure)",
+      "webhookId": "16b2bfc7-c58a-48d9-b5c8-c17efcdbb38e",
+      "credentials": {
+        "smtp": {
+          "id": "R2VpTSejXHhG7ab1",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        32
+      ],
+      "id": "063340fe-3c88-4db9-9e50-7ff8d628b96c",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -688,
+        -208
+      ],
+      "id": "8d8674f7-38a6-47ac-87ae-eb801b85f663",
+      "name": "Scheduled Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "SET(True)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SET(False)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SET(True)": {
+      "main": [
+        [
+          {
+            "node": "Send an Email(Success)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SET(False)": {
+      "main": [
+        [
+          {
+            "node": "Send an Email(Failure)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "fb0826bb-fc0f-42b5-93c3-674d5d0c9953",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "301f319b5830aebff4cc4ffde47335b36a1194348e1843e0547cd26daffb695e"
+  },
+  "nodeGroups": [],
+  "id": "Mbtx24kd8BpKUrTU",
+  "tags": []
+}

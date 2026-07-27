@@ -1,0 +1,56 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+
+# Environment Variables / Secrets
+.env
+.env.*
+!.env.example
+
+
+# Windows System Files
+desktop.ini
+Desktop.ini
+thumbs.db
+Thumbs.db
+
+
+# IDE / Editor
+.vscode/
+.idea/
+
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+
+# MS Office Temporary / Lock Files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+
+# Power BI
+# PBIX files can be large; keep dashboard PDF/screenshots in GitHub
+*.pbix
+~$*.pbix
+
+
+# Logs
+*.log
+logs/
+
+
+# n8n Local Data / Credentials
+.n8n/
+
+
+# Temporary Files
+*.tmp
+*.temp

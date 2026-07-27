@@ -1,0 +1,61 @@
+company,board_token,industry,status
+stripe,stripe,FinTech,Verified
+mongodb,mongodb,Database,Verified
+datadog,datadog,Observability,Verified
+elastic,elastic,Search,Verified
+gitlab,gitlab,DevTools,Verified
+cloudflare,cloudflare,Networking,Verified
+airbnb,airbnb,Travel,Verified
+coinbase,coinbase,FinTech,Verified
+figma,figma,Design,Verified
+postman,postman,Developer Tools,Verified
+rubrik,rubrik,Cybersecurity,Verified
+affirm,affirm,FinTech,Verified
+plaid,plaid,FinTech,Verified
+hashicorp,hashicorp,Cloud,Candidate
+canva,canva,Design,Candidate
+benchling,benchling,BioTech,Candidate
+checkr,checkr,HR Tech,Candidate
+drata,drata,Security,Candidate
+gusto,gusto,HR Tech,Candidate
+samsara,samsara,IoT,Candidate
+webflow,webflow,Web,Candidate
+loom,loom,Collaboration,Candidate
+retool,retool,Developer Tools,Candidate
+vercel,vercel,Cloud,Candidate
+sourcegraph,sourcegraph,Developer Tools,Candidate
+dbt labs,dbtlabs,Data,Candidate
+planetscale,planetscale,Database,Candidate
+tailscale,tailscale,Networking,Candidate
+mux,mux,Video,Candidate
+modern health,modernhealth,HealthTech,Candidate
+apollo.io,apolloio,SalesTech,Candidate
+anduril,anduril,Defense,Candidate
+astranis,astranis,Space,Candidate
+celonis,celonis,Process Mining,Candidate
+chainalysis,chainalysis,Blockchain,Candidate
+circle,circle,FinTech,Candidate
+clickhouse,clickhouse,Database,Candidate
+cockroach labs,cockroachlabs,Database,Candidate
+cohere,cohere,AI,Candidate
+crusoe,crusoe,Cloud,Candidate
+deepl,deepl,AI,Candidate
+deel,deel,HR Tech,Candidate
+elevenlabs,elevenlabs,AI,Candidate
+exabeam,exabeam,Cybersecurity,Candidate
+grammarly,grammarly,AI,Candidate
+graphite,graphite,Developer Tools,Candidate
+hex,hex,Analytics,Candidate
+hightouch,hightouch,Data,Candidate
+lattice,lattice,HR Tech,Candidate
+linear,linear,Developer Tools,Candidate
+motive,motive,Logistics,Candidate
+neon,neon,Database,Candidate
+openphone,openphone,Telecom,Candidate
+persona,persona,Identity,Candidate
+ramp,ramp,FinTech,Candidate
+scale ai,scaleai,AI,Candidate
+sentry,sentry,Developer Tools,Candidate
+vanta,vanta,Security,Candidate
+weights & biases,wandb,AI,Candidate
+verkada,verkada,Security,Candidate

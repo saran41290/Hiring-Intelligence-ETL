@@ -1,0 +1,163 @@
+keyword,role_category
+software engineer,Software Engineering
+software developer,Software Engineering
+backend,Software Engineering
+back end,Software Engineering
+frontend,Software Engineering
+front end,Software Engineering
+full stack,Software Engineering
+fullstack,Software Engineering
+web developer,Software Engineering
+application engineer,Software Engineering
+platform engineer,Software Engineering
+systems engineer,Software Engineering
+embedded,Software Engineering
+compiler,Software Engineering
+kernel,Software Engineering
+firmware,Software Engineering
+engineer,Software Engineering
+developer,Software Engineering
+android,Mobile Development
+ios,Mobile Development
+mobile,Mobile Development
+flutter,Mobile Development
+react native,Mobile Development
+xamarin,Mobile Development
+kotlin,Mobile Development
+swift,Mobile Development
+data engineer,Data Engineering
+analytics engineer,Data Engineering
+etl,Data Engineering
+pipeline,Data Engineering
+big data,Data Engineering
+spark,Data Engineering
+data analyst,Data Analytics & BI
+business analyst,Data Analytics & BI
+reporting analyst,Data Analytics & BI
+bi analyst,Data Analytics & BI
+power bi,Data Analytics & BI
+tableau,Data Analytics & BI
+analytics,Data Analytics & BI
+ai engineer,AI / Machine Learning
+ai,AI / Machine Learning
+machine learning,AI / Machine Learning
+ml engineer,AI / Machine Learning
+llm,AI / Machine Learning
+genai,AI / Machine Learning
+generative,AI / Machine Learning
+deep learning,AI / Machine Learning
+scientist,Research
+research,Research
+researcher,Research
+product manager,Product Management
+product owner,Product Management
+product specialist,Product Management
+product analyst,Product Management
+product marketing,Product Management
+ux,Design / UX
+ui,Design / UX
+designer,Design / UX
+design,Design / UX
+creative,Design / UX
+visual,Design / UX
+illustrator,Design / UX
+motion,Design / UX
+account executive,Sales & Business Development
+account manager,Sales & Business Development
+sales,Sales & Business Development
+business development,Sales & Business Development
+account development,Sales & Business Development
+sdr,Sales & Business Development
+bdr,Sales & Business Development
+territory,Sales & Business Development
+growth,Sales & Business Development
+commercial,Sales & Business Development
+enterprise development,Sales & Business Development
+customer success,Customer Success & Support
+customer support,Customer Success & Support
+support engineer,Customer Success & Support
+support specialist,Customer Success & Support
+technical support,Customer Success & Support
+account advocate,Customer Success & Support
+onboarding,Customer Success & Support
+customer education,Customer Success & Support
+adoption,Customer Success & Support
+solutions architect,Solutions Engineering
+solutions engineer,Solutions Engineering
+solution consultant,Solutions Engineering
+implementation,Solutions Engineering
+implementation consultant,Solutions Engineering
+pre-sales,Sales Engineering
+presales,Sales Engineering
+sales engineer,Sales Engineering
+cloud,DevOps / Cloud
+devops,DevOps / Cloud
+sre,Site Reliability Engineering
+site reliability,Site Reliability Engineering
+reliability,Site Reliability Engineering
+infrastructure,DevOps / Cloud
+kubernetes,DevOps / Cloud
+platform reliability,Site Reliability Engineering
+security,Cybersecurity
+cyber,Cybersecurity
+soc,Cybersecurity
+detection,Cybersecurity
+threat,Cybersecurity
+incident response,Cybersecurity
+penetration,Cybersecurity
+compliance,Legal & Compliance
+legal,Legal & Compliance
+counsel,Legal & Compliance
+attorney,Legal & Compliance
+privacy,Legal & Compliance
+governance,Legal & Compliance
+audit,Finance & Accounting
+accountant,Finance & Accounting
+accounting,Finance & Accounting
+finance,Finance & Accounting
+tax,Finance & Accounting
+treasury,Finance & Accounting
+payroll,Finance & Accounting
+fp&a,Finance & Accounting
+compensation,Human Resources
+recruiter,Human Resources
+recruiting,Human Resources
+talent,Human Resources
+hr,Human Resources
+human resources,Human Resources
+people partner,Human Resources
+employee relations,Human Resources
+learning,Human Resources
+marketing,Marketing
+demand generation,Marketing
+campaign,Marketing
+communications,Marketing
+brand,Marketing
+content,Marketing
+seo,Marketing
+social media,Marketing
+operations,Operations & Strategy
+business operations,Operations & Strategy
+sales operations,Operations & Strategy
+revenue operations,Operations & Strategy
+strategy,Operations & Strategy
+enablement,Operations & Strategy
+procurement,Operations & Strategy
+sourcing,Operations & Strategy
+supply chain,Operations & Strategy
+workplace,Operations & Strategy
+project manager,Project / Program Management
+project management,Project / Program Management
+program manager,Project / Program Management
+pmo,Project / Program Management
+technical program manager,Technical Program Management
+tpm,Technical Program Management
+qa,Quality Assurance
+quality assurance,Quality Assurance
+test engineer,Quality Assurance
+automation engineer,Quality Assurance
+intern,Internship
+internship,Internship
+graduate,Internship
+apprentice,Internship
+trainee,Internship

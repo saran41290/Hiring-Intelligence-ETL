@@ -1,0 +1,26 @@
+skill,regex_pattern,category
+Python,python,Programming
+SQL,sql,Database
+Excel,excel,Productivity
+Power BI,power\s*bi,BI Tool
+Tableau,tableau,BI Tool
+AWS,aws|amazon\s+web\s+services,Cloud
+Azure,azure,Cloud
+GCP,gcp|google\s+cloud,Cloud
+Snowflake,snowflake,Data Warehouse
+Spark,apache\s+spark|spark,Big Data
+Databricks,databricks,Big Data
+Hadoop,hadoop,Big Data
+Airflow,apache\s+airflow|airflow,Data Engineering
+dbt,\bdbt\b,Data Engineering
+Docker,docker,DevOps
+Kubernetes,kubernetes|k8s,DevOps
+Git,\bgit\b,Version Control
+GitHub,github,Version Control
+TensorFlow,tensorflow,Machine Learning
+PyTorch,pytorch,Machine Learning
+Scikit-Learn,scikit[- ]?learn|sklearn,Machine Learning
+Pandas,pandas,Python Library
+NumPy,numpy,Python Library
+REST API,rest\s*api|restful\s*api,API
+GraphQL,graphql,API

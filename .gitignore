@@ -54,3 +54,6 @@ logs/
 # Temporary Files
 *.tmp
 *.temp
+
+# Temporary files
+scratch/

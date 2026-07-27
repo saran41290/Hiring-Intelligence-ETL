@@ -1,0 +1,152 @@
+Hiring Intelligence ETL Automation Platform
+1. Project Overview
+The Hiring Intelligence ETL Automation Platform is an end-to-end data analytics solution that collects job postings from multiple companies, validates sources, cleans and standardizes job data, engineers analytics-ready features, automates execution, monitors pipeline health, and supports reporting through Power BI. The ETL workload is separated into five Python stages. A master runner orchestrates these stages, FastAPI exposes pipeline execution through an HTTP endpoint, and n8n provides workflow automation, conditional success/failure handling, scheduling, and email notification.
+2. Business Problem
+Job-market information is distributed across company career portals and is difficult to compare consistently. Raw postings contain inconsistent job titles, locations, descriptions, salary formats, experience requirements, work modes, employment types, and skill terminology. Manual collection is slow and difficult to reproduce. This project creates a repeatable pipeline that transforms heterogeneous job-posting data into a standardized analytical dataset for hiring-market intelligence.
+3. Objectives
+Build an end-to-end ETL pipeline that automatically collects live job postings from company career websites using the Greenhouse Job Board API, transforms the raw data into an analytics-ready dataset through cleaning and feature engineering, and generates actionable hiring insights through exploratory data analysis and Power BI dashboards. The project also demonstrates workflow automation using n8n and GitHub-based dataset management.
+Analyze Hiring Trends Across Companies
+Understand Workforce Demand by Role and Department
+Evaluate Required Skills and Experience
+Analyze Compensation and Employment Patterns
+Identify Geographic Hiring Distribution
+Generate Actionable Hiring Insights
+4. Technology Stack
+Python 3.12 — Core ETL and orchestration
+Pandas — Cleaning, transformation and feature engineering
+BeautifulSoup — HTML cleanup from job descriptions
+Regular Expressions — Structured feature extraction from text
+FastAPI + Uvicorn — REST interface for triggering the ETL
+n8n — Scheduling, orchestration, branching and email notification
+Power BI Desktop — Hiring-intelligence dashboard
+Git / GitHub — Version control and project publishing
+5. Project Architecture
+Python performs the data workload, FastAPI acts as the integration boundary, and n8n manages workflow automation and notifications.
+6. Dataset / Data Sources
+The dataset is assembled from publicly accessible company job-posting endpoints and supported career platforms, including Greenhouse and Lever-style sources. 
+A maintained company list is validated before scraping.
+Raw records include company, job title, location, description, identifiers/URLs, and posting/update dates where available. 
+Lookup CSV files standardize skills, countries, departments, seniority, role categories, and currencies.
+7. ETL Pipeline
+7.1 Company Loading
+00_load_company_list.py loads and prepares the configured company list, keeping source configuration separate from extraction logic.
+7.2 Company Validation
+01_validate_companies.py checks candidate companies against supported job-source mechanisms before scraping, reducing unnecessary extraction attempts.
+7.3 Job Scraping
+02_scrape_jobs.py retrieves postings from validated companies and consolidates them into a common raw structure for downstream processing.
+7.4 Data Cleaning
+03_clean_data.py handles missing values, standardizes fields and dates, removes HTML from descriptions, normalizes text, and prepares the cleaned dataset.
+7.5 Feature Engineering
+04_feature_engineering.py converts cleaned postings into an analytics-ready dataset using lookup tables, regular expressions, date transformations, grouping logic, and validation checks.
+8. Feature Engineering Details
+Skills: regex mappings generate individual skill indicators and skill_count.
+Experience: patterns identify years of experience, including ranges, plus-values, minimum requirements, and 'at least' expressions. Unrealistic values are treated as missing.
+Experience Level: values are grouped into Not Mentioned, Entry Level, Mid Level, Senior Level, and Leadership.
+Salary: annual salary ranges are extracted, currency is inferred, lookup-based USD conversion is applied, unrealistic values are removed, and salary_avg, salary_available, and salary_band are created.
+Employment Type: title is checked first and description second for Full-Time, Part-Time, Contract, Internship, Temporary, Freelance, and Apprenticeship.
+Work Mode: descriptions are classified as Remote, Hybrid, Onsite, or Not Mentioned.
+Department: title keywords are mapped using department_mapping.csv and selected categories are standardized.
+Seniority: title keywords are mapped with a priority order ranging from Executive to Entry.
+Role Category: role_category_mapping_enhanced.csv standardizes job roles.
+Country and Region: locations are cleaned and mapped into country and broader geographic regions.
+Posting Period: posting_year, posting_month, and posting_quarter are derived from updated_date.
+Company Hiring Volume: company_job_count measures current posting volume per company.
+Hiring Intensity: companies are grouped into Low, Medium, High, and Very High hiring intensity.
+Education: descriptions are classified into PhD, MBA, Master's, Bachelor's, Diploma, Degree Required, or Not Mentioned.
+9. Data Quality & Validation
+Row and column counts are reviewed after processing.
+Missing-value counts and percentages are generated.
+Duplicate rows and duplicate job identifiers are checked.
+Numerical summaries validate experience, salary, and skill-count fields.
+Categorical distributions validate geography, department, role, seniority, employment type, work mode, experience, education, and salary bands.
+Unrealistic extracted experience and salary values are invalidated rather than trusted.
+Each pipeline script returns an exit status captured by the master runner.
+10. FastAPI Orchestration
+FastAPI exposes the master pipeline through a POST /run-etl endpoint. 
+The API invokes run_pipeline.py and returns structured information such as overall success, execution time, total scripts, successful scripts, failed scripts, and individual step statuses.
+This keeps ETL logic in Python while allowing n8n or another orchestration system to trigger it through a standard HTTP interface.
+11. n8n Automation
+n8n provides the workflow layer. A Manual Trigger supports testing and demonstration, while a Schedule Trigger can provide unattended periodic execution. The HTTP Request node calls FastAPI, and an IF node evaluates the success flag.
+Both branches have been tested so successful runs generate completion notifications and unsuccessful runs generate failure alerts.
+12. Pipeline Monitoring
+The project separates latest-run monitoring from historical monitoring using two generated CSV files.
+pipeline_metrics.csv — Latest Pipeline Health Snapshot
+pipeline_metrics.csv is regenerated for each execution and represents the latest pipeline state. It can contain pipeline status, runtime, successful/failed script counts, processed job volume, company/country coverage, salary availability, duplicates, and other current-run indicators. It is suitable for KPI cards and latest-health reporting.
+execution_history.csv — Historical Record of Pipeline Runs
+execution_history.csv appends a new record for every pipeline execution instead of replacing previous runs. It supports runtime trends, job-volume trends, success/failure history, and comparison of pipeline behavior over time. Together, pipeline_metrics.csv answers 'What is the pipeline status now?' while execution_history.csv answers 'How has the pipeline behaved across runs?'.
+13. Power BI Dashboard
+The Power BI Desktop dashboard converts the analytics-ready dataset into hiring intelligence across three pages. Common slicers for Department, Work Mode, Company, Country and Year support interactive analysis.
+13.1 Executive Hiring Overview
+Key insights: 
+4,524 jobs are represented across 30 companies and 45 countries. 
+Stripe leads hiring with 490 postings, followed by Datadog (406) and MongoDB (397). 
+Sales (1,198) and Engineering (1,122) are the largest departments. 
+Remote roles represent 37.82%, hybrid 17.00%, and onsite 8.75%, while 36.43% do not state a work mode. 
+June records the strongest monthly hiring volume with 2,185 postings. 
+Salary data is available for 2,046 jobs (45.23%), so compensation conclusions apply to the salary-reporting subset.
+13.2 Talent Analytics
+Key insights: 
+Mid-level (1,550) and senior-level (1,473) roles dominate demand, compared with 301 entry-level and 379 leadership postings. 
+Average extracted experience is 6.7 years. 
+Excel is the most demanded detected skill (2,123), followed by AWS (1,906), Python (940), SQL (793), Azure (776), and GCP (773). 
+Engineering shows particularly strong demand for cloud and technical skills. 
+The education analysis shows Bachelor's at 22.25%, Master's at 4.94%, PhD at 4.43%, and a broad Degree Required category at 66.22%.
+13.3 Compensation & Geographic Insights
+Key insights: 
+For the 2,046 salary records, average salary is about $195K and median salary is $189K, with displayed values ranging from $11.5K to $520K. 
+Executive Leadership has the highest displayed departmental average at $283K, followed by Legal ($227K), Product ($213K), AI & ML ($206K), and Engineering ($205K). 
+Leadership averages about $229K and senior-level roles about $215K, versus about $143K for entry-level roles. 
+The $150K–$200K band is the largest with 613 postings, followed by $200K–$250K (514). 
+The geographic visuals show how both hiring volume and compensation vary across countries.
+14. Key Findings
+Company job counts and hiring intensity reveal which organizations are recruiting most actively.
+Skill indicators allow technologies to be ranked by demand across postings.
+Experience and seniority fields reveal the balance between entry, mid-level, senior, and leadership demand.
+Country and region dimensions expose geographic hiring concentration.
+Remote, hybrid, and onsite classifications support flexible-work analysis.
+Salary ranges and salary bands support compensation analysis where reliable salary information is available.
+Education extraction shows the distribution of formal qualification requirements.
+Operational monitoring shows whether the analytical dataset was produced successfully and how pipeline runtime/output changes between runs.
+15. Challenges & Solutions
+Inconsistent HTML descriptions → BeautifulSoup and text preprocessing created clean text.
+Different skill and role terminology → lookup tables and regex mappings standardized features.
+Ambiguous experience wording → multiple extraction patterns plus unrealistic-value filtering.
+Salary formats and currencies → targeted range patterns, location/text-based currency inference, USD conversion, and validity thresholds.
+Inconsistent locations → location cleanup followed by country and region mappings.
+n8n Execute Command node unavailable → FastAPI was used as a clean bridge between n8n and Python.
+Long-running synchronous ETL → HTTP timeout was configured to accommodate the pipeline runtime.
+Need for current and historical monitoring → latest metrics and append-only execution history were separated.
+Need for workflow visibility → n8n IF routing and success/failure email notifications were implemented.
+16. Project Folder Structure
+Hiring-Intelligence-ETL/|-- config/|-- dashboard/|-- data/|   |-- raw/|   |-- cleaned/|   |-- processed/|   `-- lookup/|-- logs/|-- monitoring/|   |-- pipeline_metrics.csv|   `-- execution_history.csv|-- notebooks/|-- scripts/|   |-- 00_load_company_list.py|   |-- 01_validate_companies.py|   |-- 02_scrape_jobs.py|   |-- 03_clean_data.py|   `-- 04_feature_engineering.py|-- utils/|   |-- metrics_generator.py|   `-- execution_history.py|-- api.py|-- run_pipeline.py|-- requirements.txt|-- README.md`-- .gitignore
+17. How to Run the Project
+1. Install dependencies:
+pip install -r requirements.txt
+2. Test the complete Python pipeline:
+python run_pipeline.py
+3. Start the local FastAPI server:
+uvicorn api:app --reload
+4. Start n8n and open the Hiring Intelligence ETL workflow. Execute manually for testing or use the configured Schedule Trigger for automatic runs.
+5. n8n calls POST /run-etl, routes the response through the IF node, and sends the appropriate success/failure email.
+6. Open Power BI Desktop and refresh the project data when required to visualize the latest processed dataset and monitoring information.
+18. Limitations
+Scheduled local automation requires the computer, n8n instance, and FastAPI server to remain running.
+External career endpoints may change structure and require scraper maintenance.
+Salary extraction cannot infer compensation where reliable salary text is absent.
+Regex-based extraction cannot capture every possible wording variation.
+Currency conversion uses lookup rates rather than a live exchange-rate service.
+Power BI Desktop has more limited unattended refresh capability than a deployed Power BI Service solution.
+The current synchronous HTTP request remains open while the full ETL pipeline executes.
+19. Future Enhancements
+Deploy FastAPI and the ETL workload to an always-on cloud environment.
+Introduce asynchronous/background pipeline execution and run IDs.
+Add automatic retries and source-specific failure recovery.
+Store monitoring metrics in a database as execution volume grows.
+Use live foreign-exchange rates for salary normalization.
+Publish to Power BI Service and automate dataset refresh.
+Expand unit and end-to-end testing.
+Introduce CI/CD for automated validation and deployment.
+Add incremental scraping and expand supported job sources.
+20. Conclusion
+The Hiring Intelligence ETL Automation Platform demonstrates a complete analytics workflow rather than a standalone notebook. It integrates data acquisition, source validation, cleaning, feature engineering, orchestration, monitoring, notifications, and business intelligence in a modular solution.
+Python performs the ETL workload, FastAPI provides an integration boundary, n8n manages automation, pipeline_metrics.csv provides the latest health snapshot, execution_history.csv preserves historical run information, and Power BI converts the processed dataset into actionable hiring-market insights. The architecture is reproducible, extensible, and suitable as a portfolio demonstration of practical ETL and data analytics automation.

@@ -1,24 +1,24 @@
 Skill,Job_Count
-Excel,1990
-AWS,925
-Python,863
-SQL,756
-GCP,729
-Azure,717
+Excel,1989
+AWS,926
+Python,864
+SQL,755
+GCP,730
+Azure,718
 Kubernetes,434
-Tableau,163
+Tableau,162
 Docker,128
 GitHub,121
 Spark,117
 Git,101
 Snowflake,98
-Databricks,89
+Databricks,90
 GraphQL,60
+PyTorch,60
 REST API,60
-PyTorch,59
 Airflow,57
 dbt,54
-Scikit-Learn,32
+Scikit-Learn,33
 Power BI,30
 TensorFlow,22
 Hadoop,7

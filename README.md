@@ -569,6 +569,127 @@ It answers:
 ---
 
 
+# Exploratory Data Analysis (Python)
+
+Before developing the Power BI dashboard, **Exploratory Data Analysis (EDA)** was performed using Python to validate the transformed dataset, analyze hiring trends, verify engineered features, and uncover business insights.
+
+Python was primarily used for statistical exploration and feature validation, while Power BI was used to transform the validated findings into an interactive business intelligence dashboard.
+
+The EDA process helped answer the project's six primary business objectives.
+
+---
+
+## 1. Hiring Trends Across Companies
+
+The company-wise hiring distribution identifies organizations with the highest recruitment activity.
+
+<p align="center">
+<img src="eda/company_hiring_distribution.png" width="900">
+</p>
+
+### Key Insights
+
+- Stripe has the highest hiring volume.
+- Hiring activity varies significantly across companies.
+- A small number of companies contribute a large percentage of total openings.
+
+---
+
+## 2. Workforce Demand by Department
+
+Department-wise analysis identifies which business functions are actively hiring.
+
+<p align="center">
+<img src="eda/department_distribution.png" width="900">
+</p>
+
+### Key Insights
+
+- Sales and Engineering account for the largest hiring demand.
+- Technical and customer-facing roles dominate the job market.
+- Department distribution supports workforce planning analysis.
+
+---
+
+## 3. Experience Level Distribution
+
+Experience requirements extracted from job descriptions were grouped into standardized categories.
+
+<p align="center">
+<img src="eda/experience_distribution.png" width="900">
+</p>
+
+### Key Insights
+
+- Mid-Level positions dominate hiring.
+- Senior-Level positions are also highly represented.
+- Entry-Level opportunities represent a comparatively smaller share.
+
+---
+
+## 4. Most Demanded Skills
+
+Skill extraction was performed using regex-based feature engineering on job descriptions.
+
+<p align="center">
+<img src="eda/top_skills.png" width="900">
+</p>
+
+### Key Insights
+
+- Excel
+- AWS
+- Python
+- SQL
+- Azure
+- GCP
+
+are among the most frequently requested technical skills.
+
+---
+
+## 5. Salary Distribution
+
+Salary information was extracted wherever compensation data was available.
+
+<p align="center">
+<img src="eda/salary_distribution.png" width="900">
+</p>
+
+### Key Insights
+
+- Most salaries fall between **$150K–$200K**.
+- Leadership positions generally offer higher compensation.
+- Salary information is available only for a subset of job postings.
+
+---
+
+## 6. Geographic Hiring Distribution
+
+Hiring demand was analyzed across multiple countries and regions.
+
+<p align="center">
+<img src="eda/country_distribution.png" width="900">
+</p>
+
+### Key Insights
+
+- Hiring activity spans **45 countries**.
+- Global hiring demand is concentrated in a limited number of countries.
+- Geographic analysis highlights regional recruitment patterns.
+
+---
+
+## Validation of Power BI Dashboard
+
+The insights identified during Python exploratory analysis were subsequently reproduced in the Power BI dashboard using the same analytics-ready dataset.
+
+Python was primarily used for statistical analysis and feature validation, whereas Power BI provides interactive filtering, cross-dimensional exploration, and executive-level business reporting.
+
+This ensures consistency between the analytical findings and the final dashboard presented to business users.
+
+---
+
 # Power BI Dashboard
 
 The Power BI dashboard transforms the final analytics-ready dataset into interactive hiring intelligence across three analytical pages.

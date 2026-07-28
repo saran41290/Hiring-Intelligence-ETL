@@ -1,11 +1,11 @@
 Metric,Value
-Run Timestamp,2026-07-27 13:49:34
+Run Timestamp,2026-07-28 12:40:18
 Pipeline Status,SUCCESS
-Execution Time (sec),258.69
+Execution Time (sec),290.9
 Total Scripts,5
 Successful Scripts,5
 Failed Scripts,0
-Jobs Processed,4408
+Jobs Processed,4407
 Columns,58
 Companies,26
 Countries,43
@@ -13,13 +13,13 @@ Regions,8
 Departments,18
 Role Categories,25
 Employment Types,7
-Remote Jobs,1788
-Hybrid Jobs,746
-Onsite Jobs,370
-Average Salary (USD),192071.51
-Salary Available,1922
-Missing Salary,2486
-Average Experience,6.72
+Remote Jobs,1783
+Hybrid Jobs,754
+Onsite Jobs,379
+Average Salary (USD),191861.87
+Salary Available,1931
+Missing Salary,2476
+Average Experience,6.69
 Average Skill Count,1.58
 Duplicate Jobs,0
 Top Hiring Company,stripe

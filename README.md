@@ -721,10 +721,10 @@ pip install -r requirements.txt
 
 ---
 
-## 4. Run ETL Directly
+## 4. Run ETL by calling main.py
 
 ```bash
-python run_pipeline.py
+python main.py
 ```
 
 The master pipeline executes:
